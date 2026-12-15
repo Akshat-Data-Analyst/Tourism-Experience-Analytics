@@ -1,19 +1,36 @@
 """
 data_prep.py
 Loads the 10 Excel files, cleans them and joins them into ONE analysis-ready table
-(one row per transaction / review). No machine learning is used anywhere.
+(one row per transaction / review).
 """
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).parent / "data"
+def _find_data_dir() -> Path:
+    """Find the data folder whatever its capitalisation (data / Data / DATA)."""
+    base = Path(__file__).parent
+    for p in base.iterdir():
+        if p.is_dir() and p.name.lower() == "data":
+            return p
+    return base / "data"
+
+
+DATA_DIR = _find_data_dir()
+
+
+def find_file(name: str) -> Path:
+    """Case-insensitive file lookup inside the data folder."""
+    for p in DATA_DIR.glob("*"):
+        if p.name.lower() == name.lower():
+            return p
+    return DATA_DIR / name
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def _read(name: str) -> pd.DataFrame:
-    return pd.read_excel(DATA_DIR / name)
+    return pd.read_excel(find_file(name))
 
 
 def load_raw() -> dict:
@@ -106,7 +123,7 @@ def build_master(raw: dict | None = None) -> pd.DataFrame:
 
 if __name__ == "__main__":
     m = build_master()
-    out = Path(__file__).parent / "data" / "tourism_master.csv.gz"
+    out = DATA_DIR / "tourism_master.csv.gz"
     m.to_csv(out, index=False, compression="gzip")
     print(m.shape, "->", out)
     print(m.head())
