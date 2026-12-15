@@ -61,5 +61,6 @@ Optional: `python data_prep.py` rebuilds `Data/tourism_master.csv.gz` from the E
 Python · Pandas · NumPy · Plotly · Streamlit · Matplotlib · Seaborn · SciPy
 
 ## 👤 Author
-**Akshat Jain** · [GitHub](https://github.com/Akshat-Data-Analyst)
-                  [LinkedIn](linkedin.com/in/akshat-jain-a36a7b28b)   
+Akshat Jain
+[GitHub](https://github.com/Akshat-Data-Analyst)
+[LinkedIn](linkedin.com/in/akshat-jain-a36a7b28b)   
