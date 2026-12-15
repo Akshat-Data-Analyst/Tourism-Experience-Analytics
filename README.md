@@ -1,4 +1,4 @@
-# Tourism Experience Analytics (EDA + Streamlit, no ML)
+# Tourism Experience Analytics (EDA + Streamlit)
 
 ## Files
 | File | Purpose |
