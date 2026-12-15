@@ -1,7 +1,5 @@
 """
 Tourism Experience Analytics - Streamlit dashboard
-EDA + rule-based (statistical) recommendations. NO machine learning is used.
-
 Run locally :  streamlit run app.py
 """
 from pathlib import Path
@@ -11,15 +9,19 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from data_prep import MONTHS, build_master
+from data_prep import DATA_DIR, MONTHS, build_master, find_file
 
 st.set_page_config(page_title="Tourism Experience Analytics", page_icon="🌴", layout="wide")
 
-MASTER = Path(__file__).parent / "data" / "tourism_master.csv.gz"
+MASTER = find_file("tourism_master.csv.gz")
 MODE_ORDER = ["Business", "Couples", "Family", "Friends", "Solo"]
 
 
 # ----------------------------------------------------------------------------- data
+def _data_missing() -> bool:
+    return not MASTER.exists() and not find_file("Transaction.xlsx").exists()
+
+
 @st.cache_data(show_spinner="Loading data ...")
 def load_data() -> pd.DataFrame:
     df = pd.read_csv(MASTER) if MASTER.exists() else build_master()
@@ -46,6 +48,21 @@ def summarise(df: pd.DataFrame, by) -> pd.DataFrame:
               .agg(reviews=("Rating", "size"), avg_rating=("Rating", "mean"))
               .reset_index())
 
+
+if _data_missing():
+    st.error("Data files not found. The `data/` folder is missing in this repository.")
+    st.markdown("""
+Your GitHub repo must contain a folder named **`data`** (all lowercase) next to `app.py`, with these files inside:
+`tourism_master.csv.gz` (enough on its own) **or** all the Excel files
+(`Transaction.xlsx, User.xlsx, City.xlsx, Country.xlsx, Region.xlsx, Continent.xlsx, Mode.xlsx, Type.xlsx, Item.xlsx, Updated_Item.xlsx`).
+
+Folder names are case-sensitive on Streamlit Cloud (`Data` is not the same as `data`).
+""")
+    here = Path(__file__).parent
+    st.code("\n".join(sorted(str(p.relative_to(here)) for p in here.rglob("*")
+                            if ".git" not in p.parts and "__pycache__" not in p.parts)[:60]), language="text")
+    st.caption("Above: files Streamlit can see in your repo.")
+    st.stop()
 
 df_all = load_data()
 
