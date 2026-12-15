@@ -2,7 +2,7 @@
 
 Exploratory Data Analysis (EDA) and an interactive Streamlit dashboard on tourist reviews.
 
-🔗 **Live app:(https://tourism-experience-analytics-44wvwwufqurnkglnryma5s.streamlit.app/)
+🔗 Live app: (https://tourism-experience-analytics-44wvwwufqurnkglnryma5s.streamlit.app/)
 
 ## 📌 Project Overview
 Tourist reviews are spread across 10 Excel tables (transactions, users, attractions, locations, visit modes).
