@@ -1,8 +1,9 @@
 # 🌴 Tourism Experience Analytics
 
 Exploratory Data Analysis (EDA) and an interactive Streamlit dashboard on tourist reviews.
+**No machine learning is used**: only data cleaning, joins, aggregation, statistics and visualisation.
 
-🔗 **Live app:** <apna-streamlit-app-link>
+ [🔗 **Live app:**](https://tourism-experience-analytics-44wvwwufqurnkglnryma5s.streamlit.app/)
 
 ## 📌 Project Overview
 Tourist reviews are spread across 10 Excel tables (transactions, users, attractions, locations, visit modes).
@@ -21,12 +22,12 @@ explores it, and presents the results in a dashboard with a rule-based recommend
 
 ## 🗂️ Project Structure
 ```
-├── app.py                  # Streamlit dashboard
-├── data_prep.py            # Cleaning + merging of the 10 Excel files
-├── Tourism_EDA.ipynb       # Full EDA notebook
-├── requirements.txt        # Python dependencies
-└── data/
-    ├── *.xlsx              # Source tables (Transaction, User, City, Country, ...)
+├── app.py                      # Streamlit dashboard
+├── data_prep.py                # Cleaning + merging of the 10 Excel files
+├── Tourism_EDA.ipynb           # Full EDA notebook
+├── requirements.txt            # Python dependencies
+└── Data/
+    ├── *.xlsx                  # Source tables (Transaction, User, City, Country, ...)
     └── tourism_master.csv.gz   # Pre-built merged dataset (fast loading)
 ```
 
@@ -43,6 +44,15 @@ explores it, and presents the results in a dashboard with a rule-based recommend
 - Reviews peaked around 2016 and collapsed in 2020-21 (COVID-19).
 - Couples and Family travellers write about 70% of reviews.
 
+## 🚀 Run Locally
+```bash
+git clone https://github.com/Akshat-Data-Analyst/Tourism-Experience-Analytics.git
+cd Tourism-Experience-Analytics
+pip install -r requirements.txt
+streamlit run app.py
+```
+Optional: `python data_prep.py` rebuilds `Data/tourism_master.csv.gz` from the Excel files.
+
 ## ☁️ Deploy on Streamlit Community Cloud
 1. Push this repo to GitHub.
 2. Open https://share.streamlit.io → **New app**.
@@ -50,3 +60,7 @@ explores it, and presents the results in a dashboard with a rule-based recommend
 
 ## 🛠️ Tech Stack
 Python · Pandas · NumPy · Plotly · Streamlit · Matplotlib · Seaborn · SciPy
+
+## 👤 Author
+**Akshat Jain** · [GitHub](https://github.com/Akshat-Data-Analyst)
+                  [LinkedIn](linkedin.com/in/akshat-jain-a36a7b28b)   
